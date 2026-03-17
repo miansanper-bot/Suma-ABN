@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Suma ABN - Web</title>
+    <style>
+        :root { --p: #2D9CDB; --s: #27AE60; --w: #F2C94C; --d: #EB5757; --txt: #333; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--txt); display: flex; flex-direction: column; align-items: center; padding-bottom: 80px; margin:0; overflow-x: hidden; }
+        .controls { background: white; padding: 12px; border-radius: 15px; margin: 15px 5px; display: flex; gap: 10px; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 95%; max-width: 1000px; flex-wrap: wrap; }
+        .inp-sum { width: 75px; height: 50px; text-align: center; font-size: 1.6rem !important; border: 2px solid #ddd; border-radius: 10px; font-weight: bold; }
+        #inp-n1 { color: var(--p); border-color: var(--p); }
+        #inp-n2 { color: var(--s); border-color: var(--s); }
+        button { border: none; padding: 12px 18px; border-radius: 10px; cursor: pointer; font-weight: bold; color: white; transition: 0.2s; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 15px; width: 95%; max-width: 600px; }
+        .tab { flex: 1; padding: 12px 5px; background: #ddd; border-radius: 12px; cursor: pointer; font-weight: bold; text-align: center; }
+        .tab.active { background: var(--p); color: white; }
+        .view { display: none; width: 100%; max-width: 1000px; padding: 10px; box-sizing: border-box; }
+        .view.active { display: block; }
+        .msg-box { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: white; padding: 15px 25px; border-radius: 30px; display: none; z-index: 4000; }
+        .box { flex: 1; min-width: 300px; border: 3px solid #ccc; border-radius: 15px; padding: 15px; background: white; min-height: 250px; }
+        .box.active { border-color: var(--p); background: #fffde7; }
+        #abn-display { background: #eee; padding: 10px; margin: 10px 0; border-radius: 8px; font-family: monospace; font-size: 1.2rem; font-weight: bold; border: 2px dashed var(--p); min-height: 1.5rem; }
+        footer { position: fixed; bottom: 0; width: 100%; background: white; color: #888; text-align: center; padding: 10px 0; font-size: 0.75rem; border-top: 1px solid #eee; }
+        #confetti { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 2500; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <canvas id="confetti"></canvas>
+    <div id="prof-msg" class="msg-box"></div>
+
+    <div class="controls">
+        <input type="number" id="inp-n1" class="inp-sum" value="125">
+        <span style="font-size:1.5rem; font-weight:bold;">+</span>
+        <input type="number" id="inp-n2" class="inp-sum" value="48">
+        <select id="level" onchange="randomize()">
+            <option value="0">0-10</option><option value="1">0-20</option><option value="2">0-99</option><option value="3" selected>0-999</option>
+        </select>
+        <label><input type="checkbox" id="chkManual" onchange="initGame()"> ✍️ Reto</label>
+        <button style="background:var(--p)" onclick="randomize()">🎲</button>
+        <button style="background:var(--s)" onclick="initGame()">🔄</button>
+        <button onclick="askProfesor()"
+            style="background:#2ecc71; color:white; border:none; border-radius:10px; padding:12px 18px; font-weight:bold; cursor:pointer; box-shadow:0 4px 0 #27ae60; margin-left:5px; display:inline-block !important;">
+            👨‍🏫
+        </button>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="setTab(0)">Regletas</div>
+        <div class="tab" onclick="setTab(1)">Rana</div>
+        <div class="tab" onclick="setTab(2)">Rejilla</div>
+        <div class="tab" onclick="setTab(3)">Descomponer</div>
+    </div>
+
+    <div id="view-0" class="view active"></div>
+    <div id="view-1" class="view"></div>
+    <div id="view-2" class="view"></div>
+    <div id="view-3" class="view"></div>
+
+    <footer>&copy; GALURA & Santana. Suma ABN. Todos los derechos reservados</footer>
+
+    <script src="main.js"></script>
+    <script src="JS_Regletas.js"></script>
+    <script src="JS_Rana.js"></script>
+    <script src="JS_Rejilla.js"></script>
+    <script src="JS_SumaDesc.js"></script>
+</body>
+</html>
